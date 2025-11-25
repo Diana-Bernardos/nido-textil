@@ -1,0 +1,26 @@
+.footer {
+  background-color: var(--color-text-strong);
+  color: var(--color-white);
+  padding: 3rem 0;
+  text-align: center;
+}
+
+.footer-logo h3 {
+  font-size: 1.5rem;
+  letter-spacing: 2px;
+  margin-bottom: 0.2rem;
+}
+
+.footer-logo span {
+  font-size: 0.8rem;
+  letter-spacing: 4px;
+  color: var(--color-accent-soft);
+  text-transform: uppercase;
+  display: block;
+  margin-bottom: 1.5rem;
+}
+
+.copyright p {
+  font-size: 0.9rem;
+  color: rgba(255,255,255,0.6);
+}
