@@ -45,9 +45,36 @@ router.get('/clients', async (req, res) => {
 });
 
 // --- Products ---
-router.post('/products', async (req, res) => {
+const multer = require('multer');
+const path = require('path');
+
+// Configure Multer Storage
+const storage = multer.diskStorage({
+  destination: (req, file, cb) => {
+    cb(null, 'uploads/');
+  },
+  filename: (req, file, cb) => {
+    cb(null, Date.now() + path.extname(file.originalname));
+  }
+});
+
+const upload = multer({ storage: storage });
+
+// --- Products ---
+router.post('/products', upload.single('image'), async (req, res) => {
   try {
-    const product = new Product(req.body);
+    const { name, description, price, category, stock } = req.body;
+    const imageUrl = req.file ? `http://localhost:5000/uploads/${req.file.filename}` : '';
+
+    const product = new Product({
+      name,
+      description,
+      price,
+      category,
+      image: imageUrl,
+      stock
+    });
+
     await product.save();
     res.status(201).json(product);
   } catch (error) {
